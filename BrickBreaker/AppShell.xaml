@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="BrickBreaker.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:BrickBreaker.Views"
+       Shell.FlyoutBehavior="Disabled"
+       Title="Brick Breaker">
+
+    <!-- The menu is the root page. Every other page is pushed on top of it with a route
+         (registered in AppShell.xaml.cs), so the back button always returns towards the menu. -->
+    <ShellContent Route="menu"
+                  Title="Brick Breaker"
+                  ContentTemplate="{DataTemplate views:MenuPage}" />
+
+</Shell>
