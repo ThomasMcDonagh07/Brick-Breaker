@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BrickBreaker.ViewModels"
+             x:Class="BrickBreaker.Views.MenuPage"
+             x:DataType="vm:MenuViewModel"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container"
+             Title="Brick Breaker">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="MainStack" Padding="0,36,0,28" Spacing="14">
+
+            <!-- Decorative bricks that drop in when the page opens -->
+            <HorizontalStackLayout x:Name="BrickRow" HorizontalOptions="Center" Spacing="6">
+                <BoxView Color="#FF4F81" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+                <BoxView Color="#FF8A3D" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+                <BoxView Color="#FFC83D" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+                <BoxView Color="#2BC48A" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+                <BoxView Color="#3DB7FF" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+                <BoxView Color="#8B6CFF" WidthRequest="40" HeightRequest="18" CornerRadius="4" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="TitleLabel"
+                   Text="BRICK BREAKER"
+                   FontSize="38"
+                   FontAttributes="Bold"
+                   CharacterSpacing="2"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}"
+                   SemanticProperties.HeadingLevel="Level1" />
+
+            <Image Source="logo.png" HeightRequest="90" HorizontalOptions="Center"
+                   SemanticProperties.Description="Brick Breaker logo" />
+
+            <!-- Shown only if a saved file was damaged and had to be reset -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasWarning}" Stroke="{StaticResource Danger}">
+                <Label Text="{Binding Warning}" TextColor="{StaticResource Danger}" />
+            </Border>
+
+            <!-- Stats summary -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="HIGH SCORE" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding HighScoreText}" Style="{StaticResource BigNumber}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="STARS" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding StarsText}" Style="{StaticResource BigNumber}" HorizontalTextAlignment="Center" TextColor="{StaticResource Accent}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="LEVELS" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding LevelsText}" Style="{StaticResource BigNumber}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Button x:Name="ContinueButton"
+                    Text="{Binding ContinueText}"
+                    IsVisible="{Binding HasSavedRun}"
+                    BackgroundColor="{StaticResource Success}"
+                    Clicked="OnContinueClicked" />
+
+            <Button x:Name="NewGameButton" Text="New game" Clicked="OnNewGameClicked" />
+            <Button Text="Choose level" Style="{StaticResource SecondaryButton}" Clicked="OnLevelsClicked" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Statistics" Style="{StaticResource SecondaryButton}" Clicked="OnStatsClicked" />
+                <Button Grid.Column="1" Text="Settings" Style="{StaticResource SecondaryButton}" Clicked="OnSettingsClicked" />
+            </Grid>
+
+            <!-- The user's custom paddle image, if they picked one -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasPaddleImage}" Padding="12">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border StrokeShape="RoundRectangle 10" StrokeThickness="0" WidthRequest="96" HeightRequest="40">
+                        <Image Source="{Binding PaddleImage}" Aspect="AspectFill" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="YOUR PADDLE" Style="{StaticResource Caption}" />
+                        <Label Text="Change it in Settings" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Move with your finger or mouse · tap or click to launch"
+                   Style="{StaticResource Muted}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
