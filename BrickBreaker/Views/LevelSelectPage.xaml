@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BrickBreaker.ViewModels"
+             x:Class="BrickBreaker.Views.LevelSelectPage"
+             x:DataType="vm:LevelSelectViewModel"
+             SafeAreaEdges="Container"
+             Title="Choose a level">
+
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+
+        <Label Text="{Binding Summary}" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+
+        <CollectionView Grid.Row="1"
+                        x:Name="LevelsView"
+                        ItemsSource="{Binding Levels}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnLevelSelected">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="1" HorizontalItemSpacing="12" VerticalItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:LevelCardItem">
+                    <Border Style="{StaticResource Card}" Opacity="{Binding CardOpacity}" Padding="16">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+
+                            <!-- Big level number in a circle -->
+                            <Border WidthRequest="54"
+                                    HeightRequest="54"
+                                    StrokeShape="RoundRectangle 27"
+                                    StrokeThickness="0"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    VerticalOptions="Center">
+                                <Label Text="{Binding Number}"
+                                       TextColor="White"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Name}" Style="{StaticResource SectionTitle}" />
+                                <Label Text="{Binding BestText}" FontSize="14" />
+                                <Label Text="{Binding DetailText}" Style="{StaticResource Muted}" FontSize="12" />
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding StarsText}"
+                                   FontSize="20"
+                                   TextColor="{StaticResource Accent}"
+                                   VerticalOptions="Center"
+                                   IsVisible="{Binding IsUnlocked}" />
+                            <Label Grid.Column="2"
+                                   Text="LOCKED"
+                                   Style="{StaticResource Caption}"
+                                   VerticalOptions="Center"
+                                   IsVisible="{Binding IsLocked}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="16" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>
