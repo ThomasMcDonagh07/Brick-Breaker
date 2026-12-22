@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BrickBreaker.ViewModels"
+             x:Class="BrickBreaker.Views.GamePage"
+             x:DataType="vm:GameHudViewModel"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container"
+             Title="Play">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- ===== HUD (bound to GameHudViewModel) ===== -->
+        <Grid ColumnDefinitions="*,*,*,Auto"
+              ColumnSpacing="8"
+              Padding="16,10"
+              BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="SCORE" Style="{StaticResource Caption}" />
+                <Label x:Name="ScoreLabel" Text="{Binding Score, StringFormat='{0:N0}'}" FontSize="22" FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="{Binding LevelCaption}" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding LevelName}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End">
+                <Label Text="LIVES" Style="{StaticResource Caption}" HorizontalTextAlignment="End" />
+                <Label x:Name="LivesLabel" Text="{Binding LivesText}" FontSize="20" TextColor="{StaticResource Secondary}" HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="3"
+                    x:Name="PauseButton"
+                    Text="II"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    MinimumHeightRequest="48"
+                    Padding="0"
+                    CornerRadius="24"
+                    VerticalOptions="Center"
+                    Clicked="OnPauseClicked"
+                    SemanticProperties.Description="Pause game" />
+        </Grid>
+
+        <!-- Active power-ups / combo -->
+        <Label Grid.Row="1"
+               Text="{Binding PowerUpText}"
+               IsVisible="{Binding HasPowerUpText}"
+               Padding="16,4"
+               FontSize="13"
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center"
+               TextColor="{StaticResource Accent}"
+               BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceAlt}, Dark={StaticResource DarkSurfaceAlt}}" />
+
+        <!-- ===== Play area ===== -->
+        <Grid Grid.Row="2">
+
+            <!-- The whole game is drawn here by GameDrawable -->
+            <GraphicsView x:Name="GameCanvas"
+                          StartInteraction="OnStartInteraction"
+                          DragInteraction="OnDragInteraction">
+                <GraphicsView.GestureRecognizers>
+                    <!-- Mouse movement on Windows without needing to hold the button down -->
+                    <PointerGestureRecognizer PointerMoved="OnPointerMoved" />
+                </GraphicsView.GestureRecognizers>
+            </GraphicsView>
+
+            <!-- Custom paddle image, moved every frame to sit on top of the drawn paddle -->
+            <Image x:Name="PaddleImage"
+                   IsVisible="False"
+                   InputTransparent="True"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start"
+                   Aspect="AspectFill" />
+
+            <Label x:Name="HintLabel"
+                   Text="Tap or click to launch"
+                   InputTransparent="True"
+                   HorizontalOptions="Center"
+                   VerticalOptions="End"
+                   Margin="0,0,0,110"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource PrimaryDark}, Dark=White}" />
+
+            <Label x:Name="ToastLabel"
+                   Opacity="0"
+                   InputTransparent="True"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Accent}" />
+
+            <!-- ===== Overlay for Paused / Level complete / Game over / Victory ===== -->
+            <Grid x:Name="Overlay" IsVisible="False" BackgroundColor="#A0000000">
+                <Border x:Name="OverlayCard"
+                        Style="{StaticResource Card}"
+                        Padding="22"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="12">
+                        <Label x:Name="OverlayTitle" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="OverlayStars" FontSize="34" HorizontalTextAlignment="Center" TextColor="{StaticResource Accent}" />
+                        <Label x:Name="OverlayBadge" FontSize="15" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="{StaticResource Success}" />
+                        <Label x:Name="OverlayBody" FontSize="15" HorizontalTextAlignment="Center" LineHeight="1.3" Style="{StaticResource Muted}" />
+                        <Button x:Name="PrimaryButton" Clicked="OnPrimaryClicked" Margin="0,6,0,0" />
+                        <Button x:Name="SecondaryButton" Style="{StaticResource SecondaryButton}" Clicked="OnSecondaryClicked" />
+                        <Button x:Name="MenuButton" Text="Main menu" Style="{StaticResource SecondaryButton}" Clicked="OnMenuClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
